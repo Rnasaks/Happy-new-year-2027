@@ -1,149 +1,162 @@
 const $ = id => document.getElementById(id);
 
-const messages = {
-  friend: [
-    "তোর প্রতিটি নতুন চেষ্টা সফল হোক। Keep learning, keep growing and keep shining! ✨",
-    "নতুন বছর, নতুন adventure, আর আরও অনেক স্মৃতি। Here's to a brilliant year ahead!",
-    "বন্ধুত্ব থাকুক আগের মতোই, আর স্বপ্নগুলো হোক আরও বড়। Happy New Year! 🤝"
-  ],
-  family: [
-    "পরিবারের সবার জীবন ভরে উঠুক সুস্থতা, শান্তি আর ভালোবাসায়। Wishing us a beautiful year together. ❤️",
-    "প্রতিটি সকাল নিয়ে আসুক নতুন আশা, প্রতিটি দিন হোক আনন্দময়। Stay blessed!",
-    "তোমাদের ভালোবাসাই সবচেয়ে বড় strength. Happy New Year to my lovely family!"
-  ],
-  special: [
-    "তোমার দিনগুলো হোক সুন্দর, স্বপ্নগুলো হোক সত্যি। Keep smiling and stay amazing. 🌟",
-    "May this year bring you calm moments, big opportunities and countless reasons to smile.",
-    "নতুন বছরে তোমার জন্য রইল অনেক শুভকামনা। Wishing you happiness, always. ❤️"
-  ]
+const wishes = {
+  special: {
+    bn: name => `প্রিয় ${name}, নতুন বছরের প্রতিটি দিন তোমার জীবনে বয়ে আনুক শান্তি, আনন্দ আর অসংখ্য সুন্দর মুহূর্ত। তোমার স্বপ্নগুলো একে একে সত্যি হোক, আর তোমার মুখের হাসিটা সবসময় এমনই থাকুক। তুমি ভালো থেকো, নিজের যত্ন নিও। নতুন বছরের অনেক অনেক শুভেচ্ছা। ❤️`,
+    en: name => `Dear ${name}, may every day of this new year bring you peace, joy, and beautiful moments. May your dreams find their way to reality and may your smile never fade. Keep shining and take good care of yourself. Wishing you a wonderful New Year. ❤️`
+  },
+  friend: {
+    bn: name => `প্রিয় বন্ধু ${name}, নতুন বছরে তোর জীবনে আসুক নতুন adventure, দারুণ সব achievement আর হাসির অসংখ্য মুহূর্ত। সব স্বপ্নের পেছনে সাহস নিয়ে ছুটে চল। বন্ধুত্বটা থাকুক এমনই অটুট। Happy New Year, বন্ধু! 🎉`,
+    en: name => `Dear friend ${name}, here's to new adventures, great achievements, and endless laughter. Chase every dream with courage, celebrate every little win, and keep being the amazing friend you are. Happy New Year! 🎉`
+  },
+  family: {
+    bn: name => `প্রিয় ${name}, নতুন বছর তোমার জীবনে বয়ে আনুক সুস্বাস্থ্য, মানসিক শান্তি, বরকত আর অফুরন্ত আনন্দ। আমাদের পরিবারের ভালোবাসা ও বন্ধন আরও দৃঢ় হোক। প্রতিটি দিন কাটুক হাসি, মায়া আর সুন্দর স্মৃতিতে। নতুন বছরের আন্তরিক শুভেচ্ছা। ❤️`,
+    en: name => `Dear ${name}, may the new year bless you with good health, peace, prosperity, and happiness. May our family grow closer and may your days be filled with love, laughter, and precious memories. Sending you my warmest New Year wishes. ❤️`
+  }
 };
 
-let messageIndex = 0;
-let currentMessage = messages.friend[0];
+let current = { relation:"friend", name:"Someone", sender:"RNASAKS", senderPhone:"" };
+let selectedLanguage = "bn";
 let audioContext = null;
-let soundOn = false;
-let particleFrame = 0;
 
-function getRelation() {
-  return $("relation").value;
+function normalizeBdPhone(value) {
+  let n = String(value || "").replace(/\D/g, "");
+  if (n.startsWith("01") && n.length === 11) n = "88" + n;
+  else if (n.startsWith("1") && n.length === 10) n = "880" + n;
+  else if (n.startsWith("00880")) n = n.slice(2);
+  return n;
+}
+function validBdPhone(n) { return /^8801[3-9]\d{8}$/.test(n); }
+function safeText(el, value) { el.textContent = value; }
+
+function updateCard() {
+  const name = current.name || "প্রিয় মানুষ";
+  $("cardTitle").textContent = selectedLanguage === "bn" ? "শুভ নববর্ষ ২০২৭" : "Happy New Year 2027";
+  $("cardMessage").textContent = wishes[current.relation][selectedLanguage](name);
+  $("cardSign").textContent = selectedLanguage === "bn" ? "ভালোবাসা ও শুভকামনায়, " + current.sender : "With warm wishes, " + current.sender;
+  $("showBangla").setAttribute("aria-pressed", String(selectedLanguage === "bn"));
+  $("showEnglish").setAttribute("aria-pressed", String(selectedLanguage === "en"));
+}
+
+function readForm() {
+  current = {
+    relation: $("relation").value,
+    name: $("recipientName").value.trim() || "প্রিয় মানুষ",
+    sender: $("senderName").value.trim() || "RNASAKS",
+    senderPhone: normalizeBdPhone($("senderPhone").value)
+  };
+  selectedLanguage = "bn";
+  updateCard();
 }
 
 function createWish() {
-  const relation = getRelation();
-  const name = $("recipientName").value.trim() || "Someone Wonderful";
-  const sender = $("senderName").value.trim() || "RNASAKS";
-  currentMessage = messages[relation][messageIndex % messages[relation].length];
-
-  $("previewName").innerHTML = "";
-  const safeName = document.createTextNode(name);
-  const line = document.createElement("span");
-  line.textContent = ".";
-  $("previewName").append(safeName, line);
-
-  $("previewWish").textContent = currentMessage;
-  $("previewFrom").textContent = "— With wishes, " + sender;
-  $("feedback").textContent = "Your greeting is ready. এবার share করো!";
-
-  $("preview").animate(
-    [{transform:"translateY(8px)",opacity:.65},{transform:"translateY(0)",opacity:1}],
-    {duration:420,easing:"ease-out"}
-  );
-  launchParticles();
+  readForm();
+  $("previewName").textContent = current.name;
+  $("previewWish").textContent = wishes[current.relation].bn(current.name);
+  $("previewFrom").textContent = "— শুভেচ্ছায়, " + current.sender;
+  $("surpriseArea").hidden = false;
+  $("wishCard").hidden = true;
+  $("openGift").hidden = false;
+  $("feedback").textContent = "তোমার surprise gift তৈরি! Box-এ click করে খুলে দেখো।";
+  $("preview").animate([{transform:"translateY(8px)",opacity:.65},{transform:"translateY(0)",opacity:1}],{duration:420,easing:"ease-out"});
+  $("surpriseArea").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-$("generate").addEventListener("click", () => {
-  messageIndex++;
-  createWish();
-});
-
+$("generate").addEventListener("click", createWish);
 $("relation").addEventListener("change", () => {
-  messageIndex = 0;
-  createWish();
+  $("previewWish").textContent = wishes[$("relation").value].bn($("recipientName").value.trim() || "প্রিয় মানুষ");
 });
-
-function bdNumber(value) {
-  let n = String(value || "").replace(/\D/g,"");
-  if (n.startsWith("01") && n.length === 11) n = "88" + n;
-  if (n.startsWith("1") && n.length === 10) n = "880" + n;
-  return n;
-}
+$("openGift").addEventListener("click", () => {
+  $("openGift").animate([{transform:"scale(1) rotate(0)"},{transform:"scale(1.18) rotate(-8deg)"},{transform:"scale(.2) rotate(20deg)",opacity:0}],{duration:500,easing:"ease-in",fill:"forwards"});
+  setTimeout(() => {
+    $("openGift").hidden = true;
+    $("wishCard").hidden = false;
+    updateCard();
+    launchFireworks();
+  }, 420);
+});
+$("showEnglish").addEventListener("click", () => { selectedLanguage="en"; updateCard(); });
+$("showBangla").addEventListener("click", () => { selectedLanguage="bn"; updateCard(); });
 
 $("share").addEventListener("click", () => {
-  const number = bdNumber($("sharePhone").value);
-  if (!/^8801[3-9]\d{8}$/.test(number)) {
-    $("feedback").textContent = "একটি valid Bangladesh WhatsApp number দাও।";
-    $("sharePhone").focus();
-    return;
+  readForm();
+  const recipientNumber = normalizeBdPhone($("sharePhone").value);
+  if (!validBdPhone(recipientNumber)) {
+    $("feedback").textContent = "সঠিক Bangladesh WhatsApp number দাও (01XXXXXXXXX)।";
+    $("sharePhone").focus(); return;
   }
-  const recipient = $("recipientName").value.trim() || "বন্ধু";
-  const sender = $("senderName").value.trim() || "RNASAKS";
-  const relation = getRelation();
-  const wish = messages[relation][messageIndex % messages[relation].length];
-  const message = `✨ Happy New Year 2027, ${recipient}!\n\n${wish}\n\n— ${sender}\nCreated with RNASAKS`;
-  window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank", "noopener");
-  $("feedback").textContent = "WhatsApp message প্রস্তুত করা হয়েছে।";
+  if (!validBdPhone(current.senderPhone)) {
+    $("feedback").textContent = "Return message পাওয়ার জন্য তোমার WhatsApp number-টিও দাও।";
+    $("senderPhone").focus(); return;
+  }
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("wish", "2027");
+  url.searchParams.set("to", current.name);
+  url.searchParams.set("from", current.sender);
+  url.searchParams.set("relation", current.relation);
+  url.searchParams.set("reply", current.senderPhone);
+  const message = `🎁 ${current.name}, তোমার জন্য একটি New Year surprise আছে! Link খুলে gift box-টি open করো:\n\n${url.toString()}\n\n— ${current.sender}`;
+  window.open("https://wa.me/" + recipientNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+  $("feedback").textContent = "তোমার personalised link WhatsApp message-এ যুক্ত হয়েছে। Send চাপলেই share হবে।";
 });
 
-function launchParticles() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const canvas = $("particles");
-  const ctx = canvas.getContext("2d");
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = innerWidth * dpr;
-  canvas.height = innerHeight * dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const palette = ["#f2c66d","#ff4b62","#77e4e0","#f4f6ff"];
-  const dots = Array.from({length:70}, () => ({
-    x: innerWidth * .5 + (Math.random()-.5)*180,
-    y: innerHeight * .45,
-    vx:(Math.random()-.5)*5,
-    vy:-1-Math.random()*4,
-    life:55+Math.random()*35,
-    color:palette[Math.floor(Math.random()*palette.length)]
-  }));
-  function frame() {
-    ctx.clearRect(0,0,innerWidth,innerHeight);
-    dots.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.vy += .055; p.life--;
-      ctx.globalAlpha = Math.max(0,p.life/90);
-      ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.arc(p.x,p.y,2.2,0,Math.PI*2); ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-    if (dots.some(p => p.life > 0)) requestAnimationFrame(frame);
-    else ctx.clearRect(0,0,innerWidth,innerHeight);
+$("sendReturn").addEventListener("click", () => {
+  const reply = $("returnText").value.trim();
+  if (!reply) { $("returnFeedback").textContent = "আগে একটি message লিখো।"; $("returnText").focus(); return; }
+  if (!validBdPhone(current.senderPhone)) {
+    $("returnFeedback").textContent = "এই invitation link-এ valid reply number নেই। Sender-এর WhatsApp number প্রয়োজন।";
+    return;
   }
+  const message = `💌 Return message for ${current.sender}:\n\n${reply}\n\n— ${current.name} | Happy New Year 2027`;
+  window.open("https://wa.me/" + current.senderPhone + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+  $("returnFeedback").textContent = "WhatsApp-এ reply প্রস্তুত। Send চাপলেই পৌঁছে যাবে।";
+});
+
+function launchFireworks() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = $("particles"), ctx = canvas.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const colors=["#f2c66d","#ff4b62","#77e4e0","#fff"];
+  const dots=Array.from({length:100},()=>({x:innerWidth/2,y:innerHeight*.48,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,life:45+Math.random()*45,c:colors[Math.floor(Math.random()*colors.length)]}));
+  function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);dots.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.life--;ctx.globalAlpha=Math.max(0,p.life/90);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;if(dots.some(p=>p.life>0))requestAnimationFrame(frame);else ctx.clearRect(0,0,innerWidth,innerHeight);}
   frame();
 }
-
-function tone(frequency, duration=.3) {
-  if (!audioContext) return;
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const now = audioContext.currentTime;
-  osc.type = "sine";
-  osc.frequency.value = frequency;
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(.045,now+.04);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  osc.connect(gain); gain.connect(audioContext.destination);
-  osc.start(now); osc.stop(now+duration);
-}
-
 $("sound").addEventListener("click", async () => {
   try {
     audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
     await audioContext.resume();
-    soundOn = !soundOn;
-    if (soundOn) {
-      [392,494,587,784].forEach((f,i) => setTimeout(() => tone(f,.45),i*170));
-      $("sound").textContent = "♫ Play sound again";
-    } else {
-      $("sound").textContent = "♫ Enable ambient sound";
-    }
-  } catch {
-    $("feedback").textContent = "Audio is not supported in this browser.";
-  }
+    [392,494,587,784].forEach((f,i)=>setTimeout(()=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(audioContext.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.35);o.stop(audioContext.currentTime+.36);},i*150));
+    $("sound").textContent="♫ Play sound again";
+  } catch { $("feedback").textContent="Audio is not supported in this browser."; }
 });
 
+function loadIncomingWish() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("wish") !== "2027") return;
+  const relation = params.get("relation");
+  if (!["special","friend","family"].includes(relation)) return;
+  current = {
+    relation,
+    name: (params.get("to") || "প্রিয় মানুষ").slice(0,32),
+    sender: (params.get("from") || "RNASAKS").slice(0,32),
+    senderPhone: normalizeBdPhone(params.get("reply") || "")
+  };
+  $("recipientName").value = current.name;
+  $("senderName").value = current.sender;
+  $("relation").value = relation;
+  $("sharePhone").closest("label").hidden = true;
+  $("senderPhone").closest("label").hidden = true;
+  $("share").hidden = true;
+  $("generate").hidden = true;
+  $("feedback").textContent = "তোমার জন্য একটি surprise এসেছে। Gift box খুলে দেখো!";
+  $("surpriseArea").hidden = false;
+  $("wishCard").hidden = true;
+  $("openGift").hidden = false;
+  updateCard();
+  setTimeout(()=>$("surpriseArea").scrollIntoView({behavior:"smooth",block:"center"}),350);
+}
+
 createWish();
+loadIncomingWish();
