@@ -109,9 +109,7 @@ $("share").addEventListener("click", () => {
     $("feedback").textContent = "Return message পাওয়ার জন্য তোমার WhatsApp number-টিও দাও।";
     $("senderPhone").focus(); return;
   }
-  const url = new URL(window.location.href);
-  url.search = "";
-  url.hash = "";
+  const url = new URL("/receiver.html", window.location.origin);
   url.searchParams.set("wish", "2027");
   url.searchParams.set("to", current.name);
   url.searchParams.set("from", current.sender);
@@ -121,18 +119,6 @@ $("share").addEventListener("click", () => {
   const message = `🎁 ${current.name}, তোমার জন্য একটি New Year surprise আছে! Link খুলে gift box-টি open করো:\n\n${url.toString()}\n\n— ${current.sender}`;
   window.open("https://wa.me/" + recipientNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
   $("feedback").textContent = "তোমার personalised link WhatsApp message-এ যুক্ত হয়েছে। Send চাপলেই share হবে।";
-});
-
-$("sendReturn").addEventListener("click", () => {
-  const reply = $("returnText").value.trim();
-  if (!reply) { $("returnFeedback").textContent = "আগে একটি message লিখো।"; $("returnText").focus(); return; }
-  if (!validBdPhone(current.senderPhone)) {
-    $("returnFeedback").textContent = "এই invitation link-এ valid reply number নেই। Sender-এর WhatsApp number প্রয়োজন।";
-    return;
-  }
-  const message = `💌 Return message for ${current.sender}:\n\n${reply}\n\n— ${current.name} | Happy New Year 2027`;
-  window.open("https://wa.me/" + current.senderPhone + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-  $("returnFeedback").textContent = "WhatsApp-এ reply প্রস্তুত। Send চাপলেই পৌঁছে যাবে।";
 });
 
 function launchFireworks() {
@@ -166,51 +152,8 @@ $("sound").addEventListener("click", async () => {
   } catch { $("feedback").textContent="Audio is not supported in this browser."; }
 });
 
-function loadIncomingWish() {
-  const params = new URLSearchParams(location.search);
-  if (params.get("wish") !== "2027") return;
-  const relation = params.get("relation");
-  if (!["special","friend","family"].includes(relation)) return;
-  current = {
-    relation,
-    name: (params.get("to") || "প্রিয় মানুষ").slice(0,32),
-    sender: (params.get("from") || "RNASAKS").slice(0,32),
-    senderPhone: normalizeBdPhone(params.get("reply") || "")
-  };
-  document.body.classList.add("incoming-wish");
-  $("create").hidden = false;
-  $("recipientName").value = current.name;
-  $("senderName").value = current.sender;
-  $("relation").value = relation;
-  $("sharePhone").closest("label").hidden = true;
-  $("senderPhone").closest("label").hidden = true;
-  $("share").hidden = true;
-  $("generate").hidden = true;
-  $("feedback").textContent = "";
-  $("toggleCreate").hidden = false;
-  $("surpriseArea").hidden = false;
-  $("wishCard").hidden = true;
-  $("openGift").hidden = false;
-  const sharedCustom = params.get("custom");
-  if (sharedCustom) selectedWish = {bn:sharedCustom,en:sharedCustom};
-  else { const choices=humanWishes[current.relation]; const choice=choices[Math.floor(Math.random()*choices.length)]; selectedWish={bn:choice.bn(current.name),en:choice.en(current.name)}; }
-  updateCard();
-  setTimeout(()=>$("surpriseArea").scrollIntoView({behavior:"smooth",block:"center"}),350);
-}
-
-const incomingParams = new URLSearchParams(location.search);
-const incoming = incomingParams.get("wish") === "2027";
-if (incoming) loadIncomingWish();
-$("toggleCreate").addEventListener("click", () => {
-  const open = $("create").hidden;
-  $("create").hidden = !open;
-  if (incoming && open) { document.body.classList.remove("incoming-wish"); $("create").classList.add("receiver-create-open"); }
-  $("toggleCreate").setAttribute("aria-expanded", String(open));
-  $("toggleCreate").textContent = open ? "× CLOSE CREATE WISH" : "＋ CREATE WISH";
-  if (open) $("create").scrollIntoView({behavior:"smooth",block:"start"});
-});
-if (!incoming) $("create").hidden = true;
+$("toggleCreate").addEventListener("click", () => $("create").scrollIntoView({behavior:"smooth",block:"start"}));
 const heroCreateLink = document.querySelector(".scroll-link");
-if (heroCreateLink) heroCreateLink.addEventListener("click", event => { event.preventDefault(); $("toggleCreate").click(); });
+if (heroCreateLink) heroCreateLink.addEventListener("click", event => { event.preventDefault(); $("create").scrollIntoView({behavior:"smooth",block:"start"}); });
 $("useCustomWish").addEventListener("change", () => { $("customWish").hidden = !$("useCustomWish").checked; });
 
