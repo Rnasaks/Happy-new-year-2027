@@ -139,3 +139,17 @@ input::placeholder{color:#66718a}
 .incoming-wish .creator-section.receiver-create-open .builder{display:grid}
 .incoming-wish .creator-section.receiver-create-open .share-row{display:grid}
 .incoming-wish .creator-section.receiver-create-open .surprise-area{display:none}
+
+
+/* Creator surprise now uses the same immersive gift presentation as receiver page */
+.creator-surprise{position:relative;overflow:hidden;width:min(100%,720px);min-height:75vh;margin:42px auto 0;padding:34px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #8295c544;background:radial-gradient(ellipse at 50% 30%,#1a2855aa,transparent 65%),linear-gradient(160deg,#080d22,#090713);box-shadow:0 0 90px #4b63c522,inset 0 0 70px #121b3c}
+.creator-surprise>.overline{position:relative;z-index:2;color:#f7d88e;text-shadow:0 0 18px #f2c66d;justify-content:center}
+.creator-surprise .gift-box{z-index:2;transform:scale(1.12);filter:drop-shadow(0 0 25px #ffca6a66)}
+.creator-surprise .wish-card{z-index:2;width:min(100%,540px);box-shadow:0 0 45px #f2c66d33,0 22px 60px #0009}
+.creator-surprise:before,.creator-surprise:after{content:"✦  ·   ✧      ·  ✦      ·    ✧  ·";position:absolute;left:0;right:0;color:#f8d88a66;letter-spacing:1.2em;white-space:nowrap;animation:skyDrift 18s linear infinite;pointer-events:none}
+.creator-surprise:before{top:12%;font-size:1rem}.creator-surprise:after{bottom:13%;font-size:.75rem;animation-duration:24s}
+.receiver-footer{display:grid!important;position:relative;z-index:2}
+.incoming-wish main{min-height:auto}
+.incoming-wish .creator-section{min-height:calc(100vh - 76px);display:flex;align-items:center}
+.incoming-wish .surprise-area{min-height:75vh}
+@media(max-width:600px){.creator-surprise{min-height:calc(100vh - 110px);padding:26px 12px}.creator-surprise .gift-box{transform:scale(.95)}.receiver-footer{grid-template-columns:1fr!important}.receiver-footer .footer-links{grid-column:auto}}
