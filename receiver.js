@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const audio = $("receiverSong");
 let current = {relation:"friend",name:"প্রিয় মানুষ",sender:"RNASAKS",senderPhone:""};
 let selectedLanguage = "bn";
 let selectedWish = null;
@@ -42,7 +43,6 @@ $("openGift").addEventListener("click",()=>{$("openGift").animate([{transform:"s
 $("showEnglish").addEventListener("click",()=>{selectedLanguage="en";updateCard();});$("showBangla").addEventListener("click",()=>{selectedLanguage="bn";updateCard();});
 $("sendReturn").addEventListener("click",()=>{const reply=$("returnText").value.trim();if(!reply){$("returnFeedback").textContent="আগে একটি message লিখো।";return;}if(!validBdPhone(current.senderPhone)){$("returnFeedback").textContent="এই link-এ sender-এর valid WhatsApp number নেই।";return;}const message="💌 Return message for "+current.sender+":\n\n"+reply+"\n\n— "+current.name+" | Happy New Year 2027";const whatsappUrl="https://wa.me/"+current.senderPhone+"?text="+encodeURIComponent(message);$("returnFeedback").textContent="WhatsApp খুলছে…";window.location.href=whatsappUrl;});
 $("toggleCreate").addEventListener("click",()=>location.href="/#create");
-const audio=$("receiverSong");
 async function tryAutoplay(){
   try{await audio.play();$("songToggle").textContent=selectedLanguage==="en"?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও";}
   catch{$("songStatus").textContent=selectedLanguage==="en"?"Tap Play to start the song (your browser blocked autoplay).":"গান চালাতে Play চাপ দাও (তোমার browser autoplay আটকে দিয়েছে)।";}
