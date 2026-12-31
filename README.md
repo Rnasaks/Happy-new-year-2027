@@ -2,6 +2,10 @@
 
 A Bengali-English New Year greeting experience by **RNASAKS**. The site lets visitors open a virtual gift, create a personalized greeting, and share it with someone through WhatsApp.
 
+## Live website
+
+**https://happy-new-year-2027-rnasaks-projects.vercel.app**
+
 ## Features
 
 - Responsive New Year 2027 greeting page
@@ -31,7 +35,7 @@ Open `index.html` in a modern browser. For the complete WhatsApp sharing flow, u
 
 ## Deploy on Vercel
 
-This is a static website. Import **Rnasaks/Happy-new-year-2027** into Vercel, keep the project root as the Root Directory, and use the default static build settings (no build command required). Deploy the `main` branch.
+This is a static website connected to Vercel through GitHub. Push changes to the `main` branch to trigger a new deployment. The project root is the Root Directory; no build command is required.
 
 ## Important notes
 
