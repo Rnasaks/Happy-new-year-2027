@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Year wish 2027</title>
+<meta name="claude:search" content="A New Year 2027 gift box greeting in black, gold and red. Type a name, pick friend or family and tap the box: a card with a personal wish rises out, with confetti, fireworks and music. The wish can be copied to share.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <header><h1>Welcome 2027</h1><p>May this new year unwrap joy, good health and endless smiles for you ✨</p></header>
+  <div id="card" aria-live="polite"><span>Happy New Year</span><strong id="who"></strong><p id="wish"></p><p id="from"></p></div>
+  
+  <button id="box" aria-label="Gift kholo"><span id="lid"></span></button>
+  <div id="pick"><input id="name" placeholder="Naam likho" maxlength="30" aria-label="Naam">
+  <select id="rel" aria-label="Kiske liye"><option value="dost">Dost ke liye</option><option value="family">Family ke liye</option><option value="gf">Girlfriend ke liye</option></select></div>
+  <div><button class="btn" id="go">Gift kholo</button><button class="btn" id="snd">Music chalao</button><button class="btn" id="toMoney">Money gift 💰</button></div>
+  <section id="make">
+    <h2>Kisi ko wish bhejo 💌</h2>
+    <p>Upar unka naam aur rishta chuno, phir yahan apni detail bharo.</p>
+    <input id="me" placeholder="Aapka naam" maxlength="30" aria-label="Aapka naam">
+    <input id="phone" inputmode="numeric" placeholder="Aapka WhatsApp number" maxlength="15" aria-label="Aapka WhatsApp number">
+    <div><a class="btn" id="invite" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp par gift bhejo</a></div>
+    <p id="note" role="status"></p>
+  </section>
+  <section id="answer" hidden>
+    <p><label for="reply">Apna reply likho 💬</label></p>
+    <textarea id="reply" rows="3" placeholder="Aapko bhi Happy New Year!"></textarea>
+    <a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/">Reply WhatsApp par bhejo</a>
+  </section>
+</main>
+<main id="money" hidden>
+  <h1>Shagun Gift</h1>
+  <p>Khazane ki gufa mein aapka tohfa chhupa hai 🪔</p>
+  <div id="mount"><i aria-hidden="true">🔥</i><button id="cave" aria-label="Gufa kholo"><span>Gufa kholne ke liye tap karo</span></button><i aria-hidden="true">🔥</i></div>
+  <div id="treasure" hidden>
+    <p>Shagun chuno</p>
+    <div id="amounts"><button class="btn" data-a="101">₹101</button><button class="btn" data-a="251">₹251</button><button class="btn" data-a="501">₹501</button><button class="btn" data-a="1001">₹1001</button></div>
+    <input id="amt" inputmode="numeric" maxlength="6" placeholder="Apni raashi (₹)" aria-label="Apni raashi">
+    <a class="btn" id="shagun" target="_blank" rel="noopener" href="https://wa.me/">Shagun ka message bhejo</a>
+    <p>Paisa lene wale apni UPI ID likhein, raashi wala QR ban jayega</p>
+    <input id="upi" placeholder="naam@bank" aria-label="UPI ID">
+    <div id="made" hidden></div>
+    <p>Ya apna QR code photo add karein</p>
+    <label class="btn" for="file">QR code add karo</label>
+    <input type="file" id="file" accept="image/*" hidden>
+    <img id="qr" alt="UPI QR code" hidden>
+    <p class="safe">🔒 QR sirf isi phone par rehta hai. Paisa aapke UPI app se jaata hai. Pay karne se pehle naam check karo. Paisa paane ke liye kabhi PIN nahi lagta.</p>
+  </div>
+  <div><button class="btn" id="back">Wapas gift box par</button></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+  <footer>
+  <p>Made with ❤️ by Pritam</p>
+  <p>Feedback ya suggestion bhejiye 💬</p>
+  <a href="mailto:mrpritamdas2008@gmail.com?subject=New%20Year%20Website%20Feedback">📧 mrpritamdas2008@gmail.com</a>
+</footer>
+</body>
+</html>
