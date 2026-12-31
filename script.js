@@ -119,9 +119,22 @@ function launchFireworks() {
   const canvas = $("particles"), ctx = canvas.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
   canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
   const colors=["#f2c66d","#ff4b62","#77e4e0","#fff"];
-  const dots=Array.from({length:100},()=>({x:innerWidth/2,y:innerHeight*.48,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,life:45+Math.random()*45,c:colors[Math.floor(Math.random()*colors.length)]}));
-  function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);dots.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.life--;ctx.globalAlpha=Math.max(0,p.life/90);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;if(dots.some(p=>p.life>0))requestAnimationFrame(frame);else ctx.clearRect(0,0,innerWidth,innerHeight);}
-  frame();
+  const particles=[];
+  const rockets=[];
+  let frameId=0, started=performance.now(), lastLaunch=0;
+  function burst(x,y){
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*5.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*45,max:110,color});}
+  }
+  function frame(now){
+    ctx.fillStyle="rgba(3,5,16,.20)";ctx.fillRect(0,0,innerWidth,innerHeight);
+    if(now-lastLaunch>480 && now-started<10500){rockets.push({x:innerWidth*(.12+Math.random()*.76),y:innerHeight+8,vy:-(7+Math.random()*4),target:innerHeight*(.12+Math.random()*.42),color:colors[Math.floor(Math.random()*colors.length)]});lastLaunch=now;}
+    for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;r.vy+=.055;ctx.fillStyle=r.color;ctx.beginPath();ctx.arc(r.x,r.y,2.5,0,Math.PI*2);ctx.fill();if(r.y<r.target||r.vy>0){burst(r.x,r.y);rockets.splice(i,1);}}
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,1.5+Math.random()*1.4,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1);}
+    ctx.globalAlpha=1;
+    if(now-started<12000||particles.length||rockets.length)frameId=requestAnimationFrame(frame);else{ctx.clearRect(0,0,innerWidth,innerHeight);cancelAnimationFrame(frameId);}
+  }
+  ctx.clearRect(0,0,innerWidth,innerHeight);frameId=requestAnimationFrame(frame);
 }
 $("sound").addEventListener("click", async () => {
   try {
@@ -143,6 +156,8 @@ function loadIncomingWish() {
     sender: (params.get("from") || "RNASAKS").slice(0,32),
     senderPhone: normalizeBdPhone(params.get("reply") || "")
   };
+  document.body.classList.add("incoming-wish");
+  $("create").hidden = false;
   $("recipientName").value = current.name;
   $("senderName").value = current.sender;
   $("relation").value = relation;
@@ -150,7 +165,8 @@ function loadIncomingWish() {
   $("senderPhone").closest("label").hidden = true;
   $("share").hidden = true;
   $("generate").hidden = true;
-  $("feedback").textContent = "তোমার জন্য একটি surprise এসেছে। Gift box খুলে দেখো!";
+  $("feedback").textContent = "";
+  $("toggleCreate").hidden = true;
   $("surpriseArea").hidden = false;
   $("wishCard").hidden = true;
   $("openGift").hidden = false;
@@ -158,5 +174,23 @@ function loadIncomingWish() {
   setTimeout(()=>$("surpriseArea").scrollIntoView({behavior:"smooth",block:"center"}),350);
 }
 
-createWish();
-loadIncomingWish();
+const incomingParams = new URLSearchParams(location.search);
+const incoming = incomingParams.get("wish") === "2027";
+if (incoming) loadIncomingWish();
+$("toggleCreate").addEventListener("click", () => {
+  const open = $("create").hidden;
+  $("create").hidden = !open;
+  $("toggleCreate").setAttribute("aria-expanded", String(open));
+  $("toggleCreate").textContent = open ? "× CLOSE CREATE WISH" : "＋ CREATE WISH";
+  if (open) $("create").scrollIntoView({behavior:"smooth",block:"start"});
+});
+if (!incoming) {
+  $("create").hidden = true;
+  $("generate").addEventListener("click", () => {
+    $("create").hidden = false;
+    $("toggleCreate").setAttribute("aria-expanded","true");
+    $("toggleCreate").textContent="× CLOSE CREATE WISH";
+    createWish();
+  }, {once:true});
+}
+
