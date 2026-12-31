@@ -88,7 +88,7 @@ $("share").addEventListener("click", () => {
   // Compact query keys keep the WhatsApp URL short; no third-party shortener needed.
   const url = new URL("/receiver.html", window.location.origin);
   url.searchParams.set("w", "27");
-  url.searchParams.set("r", current.relation[0]);
+  url.searchParams.set("r", ({special:"s",friend:"f",family:"a"})[current.relation]);
   url.searchParams.set("n", current.name);
   url.searchParams.set("s", current.sender);
   url.searchParams.set("p", current.senderPhone);
