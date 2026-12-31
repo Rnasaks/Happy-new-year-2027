@@ -126,3 +126,16 @@ input::placeholder{color:#66718a}
 .incoming-wish .return-message{z-index:2;width:min(100%,520px);padding:18px;border:1px solid #8191b044;border-radius:12px;background:#080d20dd}
 .incoming-wish #particles{z-index:1}
 @media(max-width:600px){.incoming-wish main{padding:18px 12px 28px}.incoming-wish .surprise-area{min-height:calc(100vh - 110px);padding:26px 12px}.incoming-wish .gift-box{transform:scale(.95)}}
+
+.custom-wish-toggle{display:flex!important;align-items:center;gap:9px;margin:14px 0 8px!important;color:var(--gold)!important}
+.custom-wish-toggle input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+#customWish{width:100%;min-height:110px;resize:vertical;padding:13px;border:1px solid #344057;border-radius:8px;background:#090e19;color:var(--white);font: .95rem/1.7 "Hind Siliguri",sans-serif}
+#customWish[hidden]{display:none}
+.incoming-wish .nav-create-toggle{display:inline-flex}
+.incoming-wish .creator-section{display:none}
+.incoming-wish .creator-section:not([hidden]){display:block}
+.incoming-wish .creator-section>.section-heading,.incoming-wish .creator-section>.builder,.incoming-wish .creator-section>.share-row,.incoming-wish .creator-section>#feedback{display:none}
+.incoming-wish .creator-section.receiver-create-open>.section-heading,.incoming-wish .creator-section.receiver-create-open>.builder,.incoming-wish .creator-section.receiver-create-open>.share-row,.incoming-wish .creator-section.receiver-create-open>#feedback{display:block}
+.incoming-wish .creator-section.receiver-create-open .builder{display:grid}
+.incoming-wish .creator-section.receiver-create-open .share-row{display:grid}
+.incoming-wish .creator-section.receiver-create-open .surprise-area{display:none}
