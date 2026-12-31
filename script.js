@@ -16,7 +16,6 @@ const wishes = {
 };
 
 let current = { relation:"friend", name:"Someone", sender:"RNASAKS", senderPhone:"" };
-let selectedLanguage = "bn";
 let selectedWish = null;
 let audioContext = null;
 
@@ -30,15 +29,6 @@ function normalizeBdPhone(value) {
 function validBdPhone(n) { return /^8801[3-9]\d{8}$/.test(n); }
 function safeText(el, value) { el.textContent = value; }
 
-function updateCard() {
-  const name = current.name || "প্রিয় মানুষ";
-  $("cardTitle").textContent = selectedLanguage === "bn" ? "শুভ নববর্ষ ২০২৭" : "Happy New Year 2027";
-  $("cardMessage").textContent = selectedWish ? selectedWish[selectedLanguage] : wishes[current.relation][selectedLanguage](name);
-  $("cardSign").textContent = selectedLanguage === "bn" ? "ভালোবাসা ও শুভকামনায়, " + current.sender : "With warm wishes, " + current.sender;
-  $("showBangla").setAttribute("aria-pressed", String(selectedLanguage === "bn"));
-  $("showEnglish").setAttribute("aria-pressed", String(selectedLanguage === "en"));
-}
-
 function readForm() {
   current = {
     relation: $("relation").value,
@@ -47,7 +37,6 @@ function readForm() {
     senderPhone: normalizeBdPhone($("senderPhone").value)
   };
   selectedLanguage = "bn";
-  updateCard();
 }
 
 const humanWishes = {
@@ -74,29 +63,15 @@ function createWish() {
   $("previewName").textContent = current.name;
   $("previewWish").textContent = selectedWish.bn;
   $("previewFrom").textContent = "— শুভেচ্ছায়, " + current.sender;
-  $("surpriseArea").hidden = false;
-  $("wishCard").hidden = true;
-  $("openGift").hidden = false;
-  $("feedback").textContent = "তোমার surprise gift তৈরি! Box-এ click করে খুলে দেখো।";
+  $("feedback").textContent = "তোমার personalised wish তৈরি হয়েছে।";
   $("preview").animate([{transform:"translateY(8px)",opacity:.65},{transform:"translateY(0)",opacity:1}],{duration:420,easing:"ease-out"});
-  $("surpriseArea").scrollIntoView({behavior:"smooth",block:"center"});
+  $("preview").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 $("generate").addEventListener("click", createWish);
 $("relation").addEventListener("change", () => {
   $("previewWish").textContent = wishes[$("relation").value].bn($("recipientName").value.trim() || "প্রিয় মানুষ");
 });
-$("openGift").addEventListener("click", () => {
-  $("openGift").animate([{transform:"scale(1) rotate(0)"},{transform:"scale(1.18) rotate(-8deg)"},{transform:"scale(.2) rotate(20deg)",opacity:0}],{duration:500,easing:"ease-in",fill:"forwards"});
-  setTimeout(() => {
-    $("openGift").hidden = true;
-    $("wishCard").hidden = false;
-    updateCard();
-    launchFireworks();
-  }, 420);
-});
-$("showEnglish").addEventListener("click", () => { selectedLanguage="en"; updateCard(); });
-$("showBangla").addEventListener("click", () => { selectedLanguage="bn"; updateCard(); });
 
 $("share").addEventListener("click", () => {
   readForm();
