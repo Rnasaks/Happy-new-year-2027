@@ -39,7 +39,7 @@ function typeWishMessage(message){
       wishTypingTimer=null;
       target.classList.remove("is-typing");
     }
-  },28);
+  },70);
 }
 function updateCard(){
   const en=selectedLanguage==="en";
