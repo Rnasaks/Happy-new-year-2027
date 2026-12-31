@@ -32,7 +32,7 @@ function updateCard(){
   $("openGift").setAttribute("aria-label",en?"Open your surprise gift":"তোমার সারপ্রাইজ উপহার খোলো");
   $("openGift").querySelector(".gift-caption").textContent=en?"TAP TO OPEN YOUR SURPRISE":"সারপ্রাইজ খুলতে চাপ দাও";
   $("returnLabel").textContent=en?"Send a return message":"উত্তর পাঠাও";
-  $("returnPlaceholder").placeholder=en?"Write your reply here...":"এখানে উত্তর লিখো...";
+  $("returnText").placeholder=en?"Write your reply here...":"এখানে উত্তর লিখো...";
   $("sendReturnLabel").textContent=en?"Send return message on WhatsApp ↗":"WhatsApp-এ উত্তর পাঠাও ↗";
   $("songHeading").textContent=en?"A SONG FOR THE NEW BEGINNING":"নতুন শুরুর জন্য একটি গান";
   $("songToggle").textContent=audio.paused?(en?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও"):(en?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও");
@@ -44,9 +44,32 @@ $("showEnglish").addEventListener("click",()=>{selectedLanguage="en";updateCard(
 $("sendReturn").addEventListener("click",()=>{const reply=$("returnText").value.trim();if(!reply){$("returnFeedback").textContent="আগে একটি message লিখো।";return;}if(!validBdPhone(current.senderPhone)){$("returnFeedback").textContent="এই link-এ sender-এর valid WhatsApp number নেই।";return;}const message="💌 Return message for "+current.sender+":\n\n"+reply+"\n\n— "+current.name+" | Happy New Year 2027";const whatsappUrl="https://wa.me/"+current.senderPhone+"?text="+encodeURIComponent(message);$("returnFeedback").textContent="WhatsApp খুলছে…";window.location.href=whatsappUrl;});
 $("toggleCreate").addEventListener("click",()=>location.href="/#create");
 async function tryAutoplay(){
-  try{await audio.play();$("songToggle").textContent=selectedLanguage==="en"?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও";}
-  catch{$("songStatus").textContent=selectedLanguage==="en"?"Tap Play to start the song (your browser blocked autoplay).":"গান চালাতে Play চাপ দাও (তোমার browser autoplay আটকে দিয়েছে)।";}
+  try{
+    await audio.play();
+    $("songToggle").textContent=selectedLanguage==="en"?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও";
+    $("songStatus").textContent="";
+  }catch(error){
+    // Mobile browsers and WhatsApp's in-app browser commonly block audible autoplay.
+    $("songToggle").textContent=selectedLanguage==="en"?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও";
+    $("songStatus").textContent=selectedLanguage==="en"?"Your browser requires a tap. Press Play to start the song.":"Browser-এর নিয়মে গান চালাতে Play চাপ দাও।";
+  }
 }
-window.addEventListener("load",tryAutoplay);
-$("songToggle").addEventListener("click",async()=>{try{if(audio.paused){await audio.play();$("songToggle").textContent=selectedLanguage==="en"?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও";$("songStatus").textContent="";}else{audio.pause();$("songToggle").textContent=selectedLanguage==="en"?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও";}}catch{$("songStatus").textContent=selectedLanguage==="en"?"Song could not load. Check your internet connection.":"গান লোড হয়নি। Internet connection check করে আবার চেষ্টা করো।";}});
+audio.addEventListener("canplay",()=>{$("songStatus").textContent="";});
+audio.addEventListener("error",()=>{$("songStatus").textContent=selectedLanguage==="en"?"Song file could not be loaded. Please try again.":"গানের ফাইল লোড হয়নি। আবার চেষ্টা করো।";});
+window.addEventListener("load",()=>{audio.load();tryAutoplay();});
+$("songToggle").addEventListener("click",async()=>{
+  try{
+    if(audio.paused){
+      if(audio.readyState===0) audio.load();
+      await audio.play();
+      $("songToggle").textContent=selectedLanguage==="en"?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও";
+      $("songStatus").textContent="";
+    }else{
+      audio.pause();
+      $("songToggle").textContent=selectedLanguage==="en"?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও";
+    }
+  }catch(error){
+    $("songStatus").textContent=selectedLanguage==="en"?"Playback failed. Check your connection and tap Play again.":"গান চালু হয়নি। Internet connection পরীক্ষা করে আবার Play চাপ দাও।";
+  }
+});
 audio.addEventListener("ended",()=>{$("songToggle").textContent=selectedLanguage==="en"?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও";});
