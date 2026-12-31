@@ -17,6 +17,7 @@ const wishes = {
 
 let current = { relation:"friend", name:"Someone", sender:"RNASAKS", senderPhone:"" };
 let selectedLanguage = "bn";
+let selectedWish = null;
 let audioContext = null;
 
 function normalizeBdPhone(value) {
@@ -32,7 +33,7 @@ function safeText(el, value) { el.textContent = value; }
 function updateCard() {
   const name = current.name || "প্রিয় মানুষ";
   $("cardTitle").textContent = selectedLanguage === "bn" ? "শুভ নববর্ষ ২০২৭" : "Happy New Year 2027";
-  $("cardMessage").textContent = wishes[current.relation][selectedLanguage](name);
+  $("cardMessage").textContent = selectedWish ? selectedWish[selectedLanguage] : wishes[current.relation][selectedLanguage](name);
   $("cardSign").textContent = selectedLanguage === "bn" ? "ভালোবাসা ও শুভকামনায়, " + current.sender : "With warm wishes, " + current.sender;
   $("showBangla").setAttribute("aria-pressed", String(selectedLanguage === "bn"));
   $("showEnglish").setAttribute("aria-pressed", String(selectedLanguage === "en"));
@@ -49,10 +50,29 @@ function readForm() {
   updateCard();
 }
 
+const humanWishes = {
+  special: [
+    {bn:n=>`${n}, নতুন বছরে তোমাকে খুব বেশি কিছু চাইতে বলব না। শুধু চাই, মন খারাপের দিনগুলো একটু কম আসুক, নিজের স্বপ্নগুলোর জন্য সময় পাও, আর প্রতিদিন অন্তত একটা কারণ থাকুক হাসার। তুমি আমার কাছে সত্যিই অনেকটা special। নতুন বছরের অনেক ভালোবাসা। ❤️`,en:n=>`${n}, I won’t wish you a perfect year. I just hope the hard days feel lighter, you find time for the dreams you keep close, and every day gives you at least one reason to smile. You truly mean a lot to me. Happy New Year. ❤️`},
+    {bn:n=>`জানো ${n}, কিছু মানুষ জীবনে থাকলেই দিনটা একটু ভালো লাগে। তুমি তেমনই একজন। নতুন বছরে তোমার পাশে ভালো মানুষ থাকুক, অকারণ দুশ্চিন্তা কমুক, আর যেসব কথা মনে মনে চাও সেগুলো একদিন সত্যি হোক। ভালো থেকো, সবসময়।`,en:n=>`You know, ${n}, some people make ordinary days feel a little better just by being there. You are one of them. I hope this year brings kind people close, fewer worries, and a few of those quiet wishes you rarely say out loud. Take care, always.`}
+  ],
+  friend: [
+    {bn:n=>`ওই ${n}, আরেকটা বছর পার করে ফেললাম! নতুন বছরে বেশি বড় বড় কথা না—তোর মুখে হাসি থাকুক, কাজগুলো ঠিকঠাক হোক, আর বিপদে পড়লে মনে রাখিস, ফোন দেওয়ার মতো একজন বন্ধু আছেই। চল, এ বছরও অনেক স্মৃতি বানাই। Happy New Year! 🎉`,en:n=>`Hey ${n}, we made it through another year! No big speeches—just wishing you more laughs, things working out, and the reminder that you’ve got a friend to call when life gets messy. Let’s make more memories this year. Happy New Year! 🎉`},
+    {bn:n=>`${n}, নতুন বছরে তোর সব প্ল্যান একদম মতো মতো না-ও হতে পারে, কিন্তু হাল ছাড়িস না। নিজের গতিতে এগিয়ে যা। ভালো সময় আসবেই। আর হ্যাঁ, আড্ডা আর পাগলামি যেন কমে না যায়! শুভ নববর্ষ বন্ধু।`,en:n=>`${n}, not every plan will go perfectly this year, but don’t give up on yourself. Keep moving at your own pace. Good days will come—and let’s not run out of random talks and silly memories. Happy New Year, mate!`}
+  ],
+  family: [
+    {bn:n=>`প্রিয় ${n}, নতুন বছরে তোমার কাছে আমার চাওয়া খুব সহজ—শরীরটা ভালো থাকুক, মনটা শান্ত থাকুক, আর ঘরের মানুষগুলোকে নিয়ে সুন্দর সময় কাটুক। সবসময় হয়তো বলা হয় না, কিন্তু তোমাকে আমরা অনেক ভালোবাসি। শুভ নববর্ষ। ❤️`,en:n=>`Dear ${n}, my wish for you is simple this year: good health, a peaceful heart, and more lovely moments with the people at home. We may not say it every day, but you are loved more than you know. Happy New Year. ❤️`},
+    {bn:n=>`${n}, বছর বদলাবে, অনেক কিছুই বদলাবে—কিন্তু তোমার জন্য আমাদের ভালোবাসা আর দোয়া একই থাকবে। নতুন বছরটা কাটুক নিশ্চিন্তে, হাসিমুখে, আপনজনদের কাছে। তোমার প্রতিটি ভালো চাওয়া পূরণ হোক।`,en:n=>`${n}, years change and life keeps moving, but our love and prayers for you stay the same. May this year feel peaceful, warm, and full of time with the people who matter. I hope the things you wish for come your way.`}
+  ]
+};
+
 function createWish() {
   readForm();
+  const custom = $("useCustomWish").checked ? $("customWish").value.trim() : "";
+  if ($("useCustomWish").checked && !custom) { $("feedback").textContent = "নিজের wish লিখে তারপর Generate করো।"; $("customWish").focus(); return; }
+  if (custom) selectedWish = {bn:custom,en:custom};
+  else { const choices=humanWishes[current.relation]; const choice=choices[Math.floor(Math.random()*choices.length)]; selectedWish={bn:choice.bn(current.name),en:choice.en(current.name)}; }
   $("previewName").textContent = current.name;
-  $("previewWish").textContent = wishes[current.relation].bn(current.name);
+  $("previewWish").textContent = selectedWish.bn;
   $("previewFrom").textContent = "— শুভেচ্ছায়, " + current.sender;
   $("surpriseArea").hidden = false;
   $("wishCard").hidden = true;
@@ -97,6 +117,7 @@ $("share").addEventListener("click", () => {
   url.searchParams.set("from", current.sender);
   url.searchParams.set("relation", current.relation);
   url.searchParams.set("reply", current.senderPhone);
+  if (selectedWish) url.searchParams.set("custom", selectedWish.bn);
   const message = `🎁 ${current.name}, তোমার জন্য একটি New Year surprise আছে! Link খুলে gift box-টি open করো:\n\n${url.toString()}\n\n— ${current.sender}`;
   window.open("https://wa.me/" + recipientNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
   $("feedback").textContent = "তোমার personalised link WhatsApp message-এ যুক্ত হয়েছে। Send চাপলেই share হবে।";
@@ -157,7 +178,7 @@ function loadIncomingWish() {
     senderPhone: normalizeBdPhone(params.get("reply") || "")
   };
   document.body.classList.add("incoming-wish");
-  $("create").hidden = false;
+  $("create").hidden = true;
   $("recipientName").value = current.name;
   $("senderName").value = current.sender;
   $("relation").value = relation;
@@ -166,10 +187,13 @@ function loadIncomingWish() {
   $("share").hidden = true;
   $("generate").hidden = true;
   $("feedback").textContent = "";
-  $("toggleCreate").hidden = true;
+  $("toggleCreate").hidden = false;
   $("surpriseArea").hidden = false;
   $("wishCard").hidden = true;
   $("openGift").hidden = false;
+  const sharedCustom = params.get("custom");
+  if (sharedCustom) selectedWish = {bn:sharedCustom,en:sharedCustom};
+  else { const choices=humanWishes[current.relation]; const choice=choices[Math.floor(Math.random()*choices.length)]; selectedWish={bn:choice.bn(current.name),en:choice.en(current.name)}; }
   updateCard();
   setTimeout(()=>$("surpriseArea").scrollIntoView({behavior:"smooth",block:"center"}),350);
 }
@@ -180,17 +204,11 @@ if (incoming) loadIncomingWish();
 $("toggleCreate").addEventListener("click", () => {
   const open = $("create").hidden;
   $("create").hidden = !open;
+  if (incoming && open) { document.body.classList.remove("incoming-wish"); $("create").classList.add("receiver-create-open"); }
   $("toggleCreate").setAttribute("aria-expanded", String(open));
   $("toggleCreate").textContent = open ? "× CLOSE CREATE WISH" : "＋ CREATE WISH";
   if (open) $("create").scrollIntoView({behavior:"smooth",block:"start"});
 });
-if (!incoming) {
-  $("create").hidden = true;
-  $("generate").addEventListener("click", () => {
-    $("create").hidden = false;
-    $("toggleCreate").setAttribute("aria-expanded","true");
-    $("toggleCreate").textContent="× CLOSE CREATE WISH";
-    createWish();
-  }, {once:true});
-}
+if (!incoming) $("create").hidden = true;
+$("useCustomWish").addEventListener("change", () => { $("customWish").hidden = !$("useCustomWish").checked; });
 
