@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070912">
+  <meta name="description" content="A futuristic New Year 2027 greeting experience by RNASAKS and Apurbo Sarker.">
+  <meta name="author" content="Apurbo Sarker">
+  <title>2027 / RNASAKS — A New Beginning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <nav class="nav">
+    <a class="brand" href="#top"><span class="brand-mark">R</span> RNASAKS<span class="brand-dot">.</span></a>
+    <span class="nav-label">NEW YEAR EXPERIENCE / 2027</span>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="overline"><span class="live-dot"></span> THE NEXT CHAPTER STARTS NOW</p>
+        <h1>HELLO<br><span>2027</span><i>.</i></h1>
+        <p class="hero-text">নতুন বছর মানেই নতুন possibility. নতুন লক্ষ্য, নতুন সাহস আর নিজের গল্পটা নতুন করে লেখার সময়।</p>
+        <a class="scroll-link" href="#create">CREATE A WISH <span>↘</span></a>
+      </div>
+      <div class="year-art" aria-label="2027 decorative artwork">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="year-core">27<span>’</span></div>
+        <div class="orbit-tag tag-top">FRESH START</div>
+        <div class="orbit-tag tag-bottom">MAKE IT COUNT</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="New year message">
+      <div>NEW ENERGY <b>✳</b> NEW IDEAS <b>✳</b> NEW MEMORIES <b>✳</b> NEW BEGINNINGS <b>✳</b></div>
+    </section>
+
+    <section class="creator-section" id="create">
+      <div class="section-heading">
+        <p class="overline">01 / PERSONAL GREETING</p>
+        <h2>Make it <em>personal.</em></h2>
+        <p>একটি নাম, একটি সম্পর্ক, আর একটি wish — তৈরি করো নিজের মতো করে।</p>
+      </div>
+
+      <div class="builder">
+        <div class="builder-form">
+          <label for="recipientName">কার জন্য wish? <span>RECIPIENT</span></label>
+          <input id="recipientName" maxlength="32" placeholder="নাম লিখো...">
+          <label for="relation">তোমার সম্পর্ক <span>CONNECTION</span></label>
+          <select id="relation">
+            <option value="friend">বন্ধু / Friend</option>
+            <option value="family">পরিবার / Family</option>
+            <option value="special">Special person</option>
+          </select>
+          <label for="senderName">তোমার নাম <span>FROM</span></label>
+          <input id="senderName" maxlength="32" placeholder="যেমন: Apurbo">
+          <button class="action-button" id="generate">Generate my wish <span>↗</span></button>
+          <button class="text-button" id="sound">♫ Enable ambient sound</button>
+        </div>
+
+        <article class="preview" id="preview" aria-live="polite">
+          <div class="preview-top"><span>RNASAKS / GREETING CARD</span><span>2027 ✳</span></div>
+          <div class="preview-content">
+            <p class="mini-label">A NOTE FOR</p>
+            <h3 id="previewName">Someone<br>Wonderful<span>.</span></h3>
+            <p id="previewWish">May your next chapter be full of courage, kindness and moments worth remembering.</p>
+            <p class="preview-from" id="previewFrom">— With good wishes</p>
+          </div>
+          <div class="preview-bottom"><span>MAKE THE YEAR YOURS</span><span>✳ ✳ ✳</span></div>
+        </article>
+      </div>
+      <div class="share-row">
+        <label class="phone-field" for="sharePhone">WhatsApp number <input id="sharePhone" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+        <button class="outline-button" id="share">Share on WhatsApp ↗</button>
+      </div>
+      <p class="feedback" id="feedback" role="status"></p>
+    </section>
+
+    <section class="manifesto">
+      <p class="overline">02 / A SMALL REMINDER</p>
+      <h2>Don’t wait for<br>the <span>perfect moment.</span></h2>
+      <p>Start with what you have. Learn something new. Be kind to yourself. Keep moving.</p>
+      <div class="manifesto-stamp">2027<br><small>YOUR YEAR</small></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><a class="brand" href="#top"><span class="brand-mark">R</span> RNASAKS<span class="brand-dot">.</span></a><p>Creating experiences. Building the future.</p></div>
+    <div class="footer-credit"><span>INDEPENDENT NEW YEAR PROJECT</span><strong>Made by Apurbo Sarker</strong><small>© 2027 RNASAKS. All rights reserved.</small></div>
+    <div class="footer-links"><a href="https://github.com/Rnasaks" target="_blank" rel="noopener">GitHub ↗</a><a href="https://t.me/Rnasaks0" target="_blank" rel="noopener">Telegram ↗</a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
