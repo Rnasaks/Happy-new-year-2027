@@ -19,11 +19,33 @@ const humanWishes = {
     {bn:n=>`${n}, বছর বদলাবে, অনেক কিছুই বদলাবে—কিন্তু তোমার জন্য আমাদের ভালোবাসা আর দোয়া একই থাকবে। নতুন বছরটা কাটুক নিশ্চিন্তে, হাসিমুখে, আপনজনদের কাছে। তোমার প্রতিটি ভালো চাওয়া পূরণ হোক।`,en:n=>`${n}, years change and life keeps moving, but our love and prayers for you stay the same. May this year feel peaceful, warm, and full of time with the people who matter. I hope the things you wish for come your way.`}
   ]
 };;
+let wishTypingTimer = null;
+function typeWishMessage(message){
+  const target=$("cardMessage");
+  if(wishTypingTimer!==null){clearInterval(wishTypingTimer);wishTypingTimer=null;}
+  target.classList.remove("is-typing");
+  const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduceMotion){target.textContent=message;return;}
+  const chars=typeof Intl!=="undefined"&&Intl.Segmenter
+    ? Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(message),part=>part.segment)
+    : Array.from(message);
+  target.textContent="";
+  target.classList.add("is-typing");
+  let index=0;
+  wishTypingTimer=setInterval(()=>{
+    target.textContent+=chars[index++];
+    if(index>=chars.length){
+      clearInterval(wishTypingTimer);
+      wishTypingTimer=null;
+      target.classList.remove("is-typing");
+    }
+  },28);
+}
 function updateCard(){
   const en=selectedLanguage==="en";
   document.documentElement.lang=en?"en":"bn";
   $("cardTitle").textContent=en?"Happy New Year 2027":"শুভ নববর্ষ ২০২৭";
-  $("cardMessage").textContent=selectedWish[en?"en":"bn"];
+  typeWishMessage(selectedWish[en?"en":"bn"]);
   $("cardSign").textContent=en?"With warm wishes, "+current.sender:"ভালোবাসা ও শুভকামনায়, "+current.sender;
   $("showBangla").setAttribute("aria-pressed",String(!en));
   $("showEnglish").setAttribute("aria-pressed",String(en));
