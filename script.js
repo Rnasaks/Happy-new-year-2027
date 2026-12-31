@@ -73,7 +73,7 @@ $("relation").addEventListener("change", () => {
   $("previewWish").textContent = wishes[$("relation").value].bn($("recipientName").value.trim() || "প্রিয় মানুষ");
 });
 
-$("share").addEventListener("click", () => {
+$("share").addEventListener("click", async () => {
   readForm();
   const recipientNumber = normalizeBdPhone($("sharePhone").value);
   if (!validBdPhone(recipientNumber)) {
@@ -84,16 +84,35 @@ $("share").addEventListener("click", () => {
     $("feedback").textContent = "Return message পাওয়ার জন্য তোমার WhatsApp number-টিও দাও।";
     $("senderPhone").focus(); return;
   }
-  const url = new URL("/receiver.html", window.location.origin);
-  url.searchParams.set("wish", "2027");
-  url.searchParams.set("to", current.name);
-  url.searchParams.set("from", current.sender);
-  url.searchParams.set("relation", current.relation);
-  url.searchParams.set("reply", current.senderPhone);
-  if (selectedWish) url.searchParams.set("custom", selectedWish.bn);
-  const message = `🎁 ${current.name}, তোমার জন্য একটি New Year surprise আছে! Link খুলে gift box-টি open করো:\n\n${url.toString()}\n\n— ${current.sender}`;
-  window.open("https://wa.me/" + recipientNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-  $("feedback").textContent = "তোমার personalised link WhatsApp message-এ যুক্ত হয়েছে। Send চাপলেই share হবে।";
+  const button = $("share");
+  button.disabled = true;
+  button.textContent = "Creating short link…";
+  try {
+    const url = new URL("/receiver.html", window.location.origin);
+    url.searchParams.set("wish", "2027");
+    url.searchParams.set("to", current.name);
+    url.searchParams.set("from", current.sender);
+    url.searchParams.set("relation", current.relation);
+    url.searchParams.set("reply", current.senderPhone);
+    if (selectedWish) url.searchParams.set("custom", selectedWish.bn);
+
+    const response = await fetch("/api/shorten", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: url.toString() })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.shortUrl) throw new Error(data.error || "Short link unavailable");
+
+    const message = `🎁 ${current.name}, তোমার জন্য একটি New Year surprise আছে! Link খুলে gift box-টি open করো:\n\n${data.shortUrl}\n\n— ${current.sender}`;
+    $("feedback").textContent = "Short link তৈরি হয়েছে। WhatsApp খুলছে…";
+    window.location.href = "https://wa.me/" + recipientNumber + "?text=" + encodeURIComponent(message);
+  } catch (error) {
+    $("feedback").textContent = "Short link তৈরি হয়নি: " + error.message + "। আবার চেষ্টা করো।";
+  } finally {
+    button.disabled = false;
+    button.innerHTML = "Create personal link &amp; share ↗";
+  }
 });
 
 function launchFireworks() {
