@@ -104,3 +104,25 @@ input::placeholder{color:#66718a}
 .share-row{grid-template-columns:1fr 1fr}
 .share-row .outline-button{grid-column:1/-1;justify-self:stretch}
 @media(max-width:600px){.share-row{grid-template-columns:1fr}.share-row .outline-button{grid-column:auto}.surprise-area{padding:26px 12px}.wish-card{padding:27px 18px}}
+
+
+/* Receiver-first experience and night-sky fireworks */
+.nav-create-toggle{border:1px solid #f2c66d88;background:#f2c66d12;color:var(--gold);border-radius:999px;padding:10px 15px;font:700 .65rem Inter,sans-serif;letter-spacing:.12em;cursor:pointer}
+.creator-section[hidden]{display:none}
+.incoming-wish{background:radial-gradient(ellipse at 50% 10%,#17254a 0,#080b1a 48%,#03040b 100%);min-height:100vh}
+.incoming-wish .grid-bg{opacity:.28;background-size:38px 38px}
+.incoming-wish .nav{background:#050817aa}
+.incoming-wish main{min-height:calc(100vh - 76px);display:flex;align-items:center;justify-content:center;padding-top:28px;padding-bottom:48px}
+.incoming-wish .hero,.incoming-wish .ticker,.incoming-wish .manifesto,.incoming-wish .footer{display:none}
+.incoming-wish .creator-section{width:100%;padding:0;display:block}
+.incoming-wish .creator-section>.section-heading,.incoming-wish .creator-section>.builder,.incoming-wish .creator-section>.share-row,.incoming-wish .creator-section>#feedback{display:none}
+.incoming-wish .surprise-area{margin:0 auto;width:min(100%,720px);min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;border:1px solid #8295c544;background:radial-gradient(ellipse at 50% 30%,#1a2855aa,transparent 65%),linear-gradient(160deg,#080d22,#090713);box-shadow:0 0 90px #4b63c522,inset 0 0 70px #121b3c}
+.incoming-wish .surprise-area:before,.incoming-wish .surprise-area:after{content:"✦  ·   ✧      ·  ✦      ·    ✧  ·";position:absolute;left:0;right:0;color:#f8d88a66;letter-spacing:1.2em;white-space:nowrap;animation:skyDrift 18s linear infinite;pointer-events:none}
+.incoming-wish .surprise-area:before{top:12%;font-size:1rem}.incoming-wish .surprise-area:after{bottom:13%;font-size:.75rem;animation-duration:24s}
+@keyframes skyDrift{from{transform:translateX(8%)}to{transform:translateX(-18%)}}
+.incoming-wish .surprise-area>.overline{position:relative;z-index:2;color:#f7d88e;text-shadow:0 0 18px #f2c66d}
+.incoming-wish .gift-box{z-index:2;transform:scale(1.12);filter:drop-shadow(0 0 25px #ffca6a66)}
+.incoming-wish .wish-card{z-index:2;width:min(100%,540px);box-shadow:0 0 45px #f2c66d33,0 22px 60px #0009}
+.incoming-wish .return-message{z-index:2;width:min(100%,520px);padding:18px;border:1px solid #8191b044;border-radius:12px;background:#080d20dd}
+.incoming-wish #particles{z-index:1}
+@media(max-width:600px){.incoming-wish main{padding:18px 12px 28px}.incoming-wish .surprise-area{min-height:calc(100vh - 110px);padding:26px 12px}.incoming-wish .gift-box{transform:scale(.95)}}
