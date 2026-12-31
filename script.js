@@ -178,7 +178,7 @@ function loadIncomingWish() {
     senderPhone: normalizeBdPhone(params.get("reply") || "")
   };
   document.body.classList.add("incoming-wish");
-  $("create").hidden = true;
+  $("create").hidden = false;
   $("recipientName").value = current.name;
   $("senderName").value = current.sender;
   $("relation").value = relation;
