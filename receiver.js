@@ -18,11 +18,35 @@ const humanWishes = {
     {bn:n=>`${n}, বছর বদলাবে, অনেক কিছুই বদলাবে—কিন্তু তোমার জন্য আমাদের ভালোবাসা আর দোয়া একই থাকবে। নতুন বছরটা কাটুক নিশ্চিন্তে, হাসিমুখে, আপনজনদের কাছে। তোমার প্রতিটি ভালো চাওয়া পূরণ হোক।`,en:n=>`${n}, years change and life keeps moving, but our love and prayers for you stay the same. May this year feel peaceful, warm, and full of time with the people who matter. I hope the things you wish for come your way.`}
   ]
 };;
-function updateCard(){ $("cardTitle").textContent=selectedLanguage==="bn"?"শুভ নববর্ষ ২০২৭":"Happy New Year 2027";$("cardMessage").textContent=selectedWish[selectedLanguage];$("cardSign").textContent=selectedLanguage==="bn"?"ভালোবাসা ও শুভকামনায়, "+current.sender:"With warm wishes, "+current.sender;$("showBangla").setAttribute("aria-pressed",String(selectedLanguage==="bn"));$("showEnglish").setAttribute("aria-pressed",String(selectedLanguage==="en")); }
+function updateCard(){
+  const en=selectedLanguage==="en";
+  document.documentElement.lang=en?"en":"bn";
+  $("cardTitle").textContent=en?"Happy New Year 2027":"শুভ নববর্ষ ২০২৭";
+  $("cardMessage").textContent=selectedWish[en?"en":"bn"];
+  $("cardSign").textContent=en?"With warm wishes, "+current.sender:"ভালোবাসা ও শুভকামনায়, "+current.sender;
+  $("showBangla").setAttribute("aria-pressed",String(!en));
+  $("showEnglish").setAttribute("aria-pressed",String(en));
+  $("createWishLabel").textContent=en?"CREATE WISH":"ইচ্ছা তৈরি করো";
+  $("surpriseArea").querySelector(".overline").textContent=en?"A NEW YEAR SURPRISE FOR YOU":"তোমার জন্য নতুন বছরের সারপ্রাইজ";
+  $("openGift").setAttribute("aria-label",en?"Open your surprise gift":"তোমার সারপ্রাইজ উপহার খোলো");
+  $("openGift").querySelector(".gift-caption").textContent=en?"TAP TO OPEN YOUR SURPRISE":"সারপ্রাইজ খুলতে চাপ দাও";
+  $("returnLabel").textContent=en?"Send a return message":"উত্তর পাঠাও";
+  $("returnPlaceholder").placeholder=en?"Write your reply here...":"এখানে উত্তর লিখো...";
+  $("sendReturnLabel").textContent=en?"Send return message on WhatsApp ↗":"WhatsApp-এ উত্তর পাঠাও ↗";
+  $("songHeading").textContent=en?"A SONG FOR THE NEW BEGINNING":"নতুন শুরুর জন্য একটি গান";
+  $("songToggle").textContent=audio.paused?(en?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও"):(en?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও");
+}
 function launchFireworks(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const canvas=$("particles"),ctx=canvas.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const colors=["#f2c66d","#ff4b62","#77e4e0","#fff"],particles=[],rockets=[];let started=performance.now(),lastLaunch=0;function burst(x,y){const color=colors[Math.floor(Math.random()*colors.length)];for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*5.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*45,max:110,color});}}function frame(now){ctx.fillStyle="rgba(3,5,16,.20)";ctx.fillRect(0,0,innerWidth,innerHeight);if(now-lastLaunch>480&&now-started<10500){rockets.push({x:innerWidth*(.12+Math.random()*.76),y:innerHeight+8,vy:-(7+Math.random()*4),target:innerHeight*(.12+Math.random()*.42),color:colors[Math.floor(Math.random()*colors.length)]});lastLaunch=now;}for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;r.vy+=.055;ctx.fillStyle=r.color;ctx.beginPath();ctx.arc(r.x,r.y,2.5,0,Math.PI*2);ctx.fill();if(r.y<r.target||r.vy>0){burst(r.x,r.y);rockets.splice(i,1);}}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,1.5+Math.random()*1.4,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1);}ctx.globalAlpha=1;if(now-started<12000||particles.length||rockets.length)requestAnimationFrame(frame);else ctx.clearRect(0,0,innerWidth,innerHeight);}requestAnimationFrame(frame);}
 const p=new URLSearchParams(location.search);if(p.get("wish")==="2027"){const relation=p.get("relation");if(["special","friend","family"].includes(relation)){current={relation,name:(p.get("to")||"প্রিয় মানুষ").slice(0,32),sender:(p.get("from")||"RNASAKS").slice(0,32),senderPhone:normalizeBdPhone(p.get("reply")||"")};selectedWish=p.get("custom")?{bn:p.get("custom"),en:p.get("custom")}:(()=>{const a=humanWishes[relation],c=a[Math.floor(Math.random()*a.length)];return{bn:c.bn(current.name),en:c.en(current.name)}})();$("receiverName").textContent=current.name;$("receiverFrom").textContent=current.sender;$("surpriseArea").hidden=false;updateCard();}}
 $("openGift").addEventListener("click",()=>{$("openGift").animate([{transform:"scale(1)"},{transform:"scale(1.18) rotate(-8deg)"},{transform:"scale(.2) rotate(20deg)",opacity:0}],{duration:500,easing:"ease-in",fill:"forwards"});setTimeout(()=>{$("openGift").hidden=true;$("wishCard").hidden=false;updateCard();launchFireworks();},420);});
 $("showEnglish").addEventListener("click",()=>{selectedLanguage="en";updateCard();});$("showBangla").addEventListener("click",()=>{selectedLanguage="bn";updateCard();});
 $("sendReturn").addEventListener("click",()=>{const reply=$("returnText").value.trim();if(!reply){$("returnFeedback").textContent="আগে একটি message লিখো।";return;}if(!validBdPhone(current.senderPhone)){$("returnFeedback").textContent="এই link-এ sender-এর valid WhatsApp number নেই।";return;}const message="💌 Return message for "+current.sender+":\n\n"+reply+"\n\n— "+current.name+" | Happy New Year 2027";const whatsappUrl="https://wa.me/"+current.senderPhone+"?text="+encodeURIComponent(message);$("returnFeedback").textContent="WhatsApp খুলছে…";window.location.href=whatsappUrl;});
 $("toggleCreate").addEventListener("click",()=>location.href="/#create");
-const audio=$("receiverSong");$("songToggle").addEventListener("click",async()=>{try{if(audio.paused){await audio.play();$("songToggle").textContent="Ⅱ Pause New Year Song";}else{audio.pause();$("songToggle").textContent="♫ Play New Year Song";}}catch{$("songStatus").textContent="Song load হয়নি। Internet connection check করে আবার চেষ্টা করো।";}});audio.addEventListener("ended",()=>{$("songToggle").textContent="♫ Play New Year Song";});
+const audio=$("receiverSong");
+async function tryAutoplay(){
+  try{await audio.play();$("songToggle").textContent=selectedLanguage==="en"?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও";}
+  catch{$("songStatus").textContent=selectedLanguage==="en"?"Tap Play to start the song (your browser blocked autoplay).":"গান চালাতে Play চাপ দাও (তোমার browser autoplay আটকে দিয়েছে)।";}
+}
+window.addEventListener("load",tryAutoplay);
+$("songToggle").addEventListener("click",async()=>{try{if(audio.paused){await audio.play();$("songToggle").textContent=selectedLanguage==="en"?"Ⅱ Pause New Year Song":"Ⅱ গান থামাও";$("songStatus").textContent="";}else{audio.pause();$("songToggle").textContent=selectedLanguage==="en"?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও";}}catch{$("songStatus").textContent=selectedLanguage==="en"?"Song could not load. Check your internet connection.":"গান লোড হয়নি। Internet connection check করে আবার চেষ্টা করো।";}});
+audio.addEventListener("ended",()=>{$("songToggle").textContent=selectedLanguage==="en"?"♫ Play New Year Song":"♫ নতুন বছরের গান চালাও";});
