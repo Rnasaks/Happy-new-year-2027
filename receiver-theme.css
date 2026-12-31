@@ -1,0 +1,29 @@
+/* Receiver-only New Year 2027 visual layer. No shared page styles are changed. */
+.incoming-wish{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#273b78 0%,#111b3c 34%,#070a19 72%,#03040b 100%)}
+.incoming-wish:before,.incoming-wish:after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-20%;opacity:.55;filter:blur(42px);transform:translate3d(0,0,0)}
+.incoming-wish:before{background:radial-gradient(ellipse at 22% 32%,#315bb855 0,transparent 35%),radial-gradient(ellipse at 78% 26%,#a35b9c44 0,transparent 33%),radial-gradient(ellipse at 55% 82%,#c28b3b33 0,transparent 32%);animation:nyAurora 18s ease-in-out infinite alternate}
+.incoming-wish:after{inset:0;opacity:.28;filter:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 26% 72%,#f7d88e 45%,transparent 60%),radial-gradient(2px 2px at 77% 13%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 88% 66%,#f7d88e 45%,transparent 60%),radial-gradient(1px 1px at 55% 42%,#fff 45%,transparent 60%);background-size:370px 310px;animation:nyStars 24s linear infinite}
+@keyframes nyAurora{0%{transform:translate(-3%,-2%) rotate(-4deg) scale(.96)}100%{transform:translate(3%,2%) rotate(5deg) scale(1.08)}}
+@keyframes nyStars{from{background-position:0 0}to{background-position:370px 310px}}
+.incoming-wish .surprise-area{border-color:#d7b66b66;background:radial-gradient(ellipse at 50% 25%,#354b8b88,transparent 58%),linear-gradient(145deg,#101a3beF,#0a0d20 60%,#171027);box-shadow:0 0 0 1px #f7d88e12,0 24px 100px #0009,0 0 85px #657bd52a,inset 0 0 90px #31477a22;animation:nyPanelIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nyPanelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.incoming-wish .surprise-area>.overline{letter-spacing:.24em;text-shadow:0 0 10px #f2c66d,0 0 30px #f2c66d99;animation:nyGoldPulse 3.5s ease-in-out infinite}
+@keyframes nyGoldPulse{0%,100%{text-shadow:0 0 8px #f2c66d66}50%{text-shadow:0 0 14px #f2c66d,0 0 32px #f2c66d99}}
+.incoming-wish .gift-box{animation:nyGiftHover 3s ease-in-out infinite;filter:drop-shadow(0 10px 18px #0008) drop-shadow(0 0 20px #f2c66d66)}
+.incoming-wish .gift-box:focus-visible{outline:2px solid #ffe4a0;outline-offset:12px;border-radius:18px}
+@keyframes nyGiftHover{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -12px;rotate:1deg}}
+.incoming-wish .gift-glow{animation:nyGlow 2.8s ease-in-out infinite}
+@keyframes nyGlow{0%,100%{opacity:.55;transform:scale(.86)}50%{opacity:1;transform:scale(1.18)}}
+.incoming-wish .gift-bow{animation:nyBow 2s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes nyBow{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.incoming-wish .wish-card{border-color:#f4d58a;box-shadow:0 0 0 5px #f4d58a0b,0 0 55px #f2c66d44,0 25px 70px #000a;animation:nyCardReveal .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes nyCardReveal{0%{opacity:0;transform:perspective(900px) translateY(55px) rotateX(-18deg) scale(.86)}70%{opacity:1;transform:perspective(900px) translateY(-5px) rotateX(3deg) scale(1.015)}100%{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1)}}
+.incoming-wish .wish-card:after{content:"";position:absolute;inset:-60% auto -60% -45%;width:28%;pointer-events:none;background:linear-gradient(90deg,transparent,#fff7d966,transparent);transform:rotate(18deg);animation:nyCardShine 5.5s ease-in-out 1.2s infinite}
+@keyframes nyCardShine{0%,55%{left:-45%;opacity:0}68%{opacity:1}100%{left:130%;opacity:0}}
+.incoming-wish .return-message,.incoming-wish .receiver-song{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 38px #0004}
+.incoming-wish .receiver-song{z-index:2;width:min(100%,520px);margin:18px auto 0;padding:18px;border:1px solid #8191b044;border-radius:12px;background:#080d20cc;text-align:center}
+.incoming-wish .outline-button{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.incoming-wish .outline-button:hover{transform:translateY(-3px);border-color:#ffe4a0;box-shadow:0 8px 28px #f2c66d22}
+.incoming-wish .nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #b9c8ff18}
+.incoming-wish .brand-mark{box-shadow:0 0 22px #f2c66d33}
+@media(prefers-reduced-motion:reduce){.incoming-wish:before,.incoming-wish:after,.incoming-wish .surprise-area,.incoming-wish .surprise-area>.overline,.incoming-wish .gift-box,.incoming-wish .gift-glow,.incoming-wish .gift-bow,.incoming-wish .wish-card,.incoming-wish .wish-card:after{animation:none!important;transition:none!important}}
