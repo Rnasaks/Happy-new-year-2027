@@ -20,11 +20,14 @@ const humanWishes = {
   ]
 };;
 let wishTypingTimer = null;
+let wishTypingToken = 0;
 function typeWishMessage(message){
   const target=$("cardMessage");
-  if(wishTypingTimer!==null){clearInterval(wishTypingTimer);wishTypingTimer=null;}
+  wishTypingToken++;
+  const token=wishTypingToken;
+  if(wishTypingTimer!==null){clearTimeout(wishTypingTimer);wishTypingTimer=null;}
   target.classList.remove("is-typing");
-  const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduceMotion){target.textContent=message;return;}
   const chars=typeof Intl!=="undefined"&&Intl.Segmenter
     ? Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(message),part=>part.segment)
@@ -32,14 +35,18 @@ function typeWishMessage(message){
   target.textContent="";
   target.classList.add("is-typing");
   let index=0;
-  wishTypingTimer=setInterval(()=>{
-    target.textContent+=chars[index++];
+  function typeNext(){
+    if(token!==wishTypingToken)return;
     if(index>=chars.length){
-      clearInterval(wishTypingTimer);
-      wishTypingTimer=null;
+      target.textContent=message;
       target.classList.remove("is-typing");
+      wishTypingTimer=null;
+      return;
     }
-  },70);
+    target.textContent+=chars[index++];
+    wishTypingTimer=setTimeout(typeNext,70);
+  }
+  typeNext();
 }
 function updateCard(){
   const en=selectedLanguage==="en";
