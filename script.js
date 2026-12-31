@@ -210,5 +210,7 @@ $("toggleCreate").addEventListener("click", () => {
   if (open) $("create").scrollIntoView({behavior:"smooth",block:"start"});
 });
 if (!incoming) $("create").hidden = true;
+const heroCreateLink = document.querySelector(".scroll-link");
+if (heroCreateLink) heroCreateLink.addEventListener("click", event => { event.preventDefault(); $("toggleCreate").click(); });
 $("useCustomWish").addEventListener("change", () => { $("customWish").hidden = !$("useCustomWish").checked; });
 
