@@ -74,3 +74,33 @@ input::placeholder{color:#66718a}
 @media(max-width:760px){main{padding:0 20px}.nav{height:65px}.nav-label{font-size:.5rem}.hero{grid-template-columns:1fr;min-height:auto;padding:75px 0 50px}.hero h1{font-size:clamp(5.5rem,23vw,9rem)}.year-art{height:300px;margin-top:0}.orbit{width:250px;height:250px}.orbit-two{width:320px;height:320px}.year-core{font-size:10rem}.tag-top{top:15px}.tag-bottom{bottom:20px}.creator-section{padding:75px 0}.builder{grid-template-columns:1fr}.preview{min-height:350px}.manifesto{margin-bottom:70px}.manifesto-stamp{opacity:.16;right:4%}.footer{grid-template-columns:1fr 1fr}.footer-links{grid-column:1/-1}}
 @media(max-width:440px){.nav-label{display:none}.share-row{grid-template-columns:1fr}.outline-button{width:100%;margin:0 0 8px}.footer{grid-template-columns:1fr}.footer-links{grid-column:auto}.preview h3{font-size:3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Surprise gift and personal greeting card */
+.surprise-area{margin:42px auto 0;max-width:680px;text-align:center;padding:34px 20px;border:1px solid #344057;border-radius:18px;background:radial-gradient(circle at 50% 20%,#46351d55,transparent 55%),#0b101c}
+.surprise-area[hidden],.wish-card[hidden]{display:none}
+.surprise-area>.overline{justify-content:center}
+.gift-box{position:relative;display:block;width:190px;height:190px;margin:25px auto 8px;border:0;background:transparent;cursor:pointer;animation:giftFloat 2.4s ease-in-out infinite}
+.gift-glow{position:absolute;width:180px;height:70px;left:5px;bottom:2px;border-radius:50%;background:#f2c66d25;filter:blur(18px)}
+.gift-body{position:absolute;left:34px;top:78px;width:122px;height:85px;border-radius:8px 8px 13px 13px;background:linear-gradient(135deg,#d43d55,#8f1838);box-shadow:inset -12px -8px 20px #360b22,0 14px 28px #0007}
+.gift-lid{position:absolute;left:25px;top:59px;width:140px;height:31px;border-radius:7px;background:linear-gradient(135deg,#ff7181,#b52648);z-index:2;box-shadow:0 6px 12px #0005}
+.gift-ribbon{position:absolute;left:87px;top:58px;width:17px;height:105px;background:linear-gradient(90deg,#e8bb58,#ffe5a1,#b77b25);z-index:3}
+.gift-bow{position:absolute;z-index:4;top:24px;left:70px;width:50px;height:42px;color:#ffdf8d;font-size:46px;text-shadow:0 0 18px #f2c66d}
+.gift-caption{position:absolute;left:-45px;right:-45px;bottom:-25px;color:var(--gold);font-size:.58rem;font-weight:700;letter-spacing:.16em}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.wish-card{position:relative;max-width:520px;margin:34px auto 0;padding:30px 26px 34px;text-align:center;border:1px solid #d6b76d;border-radius:13px;background:radial-gradient(circle at 50% 0,#fff2cf,#f4e6c6 58%,#e8d4aa);color:#352616;box-shadow:0 18px 55px #0007;animation:cardRise .65s cubic-bezier(.2,.8,.2,1) both}
+.wish-card:before{content:"";position:absolute;inset:8px;border:1px solid #8b6a3d66;border-radius:8px;pointer-events:none}
+@keyframes cardRise{from{opacity:0;transform:translateY(35px) scale(.9) rotateX(-12deg)}to{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+.card-language{position:relative;z-index:1;text-align:right;font-size:.66rem;margin-bottom:25px;color:#6e5736}
+.card-language button{border:0;background:none;color:#7c4c20;text-decoration:underline;text-underline-offset:3px;font:600 .66rem Inter,"Hind Siliguri",sans-serif;cursor:pointer;padding:4px}
+.wish-card .mini-label{color:#87652e}
+.wish-card h3{position:relative;margin:13px 0 17px;font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.06em;color:#4b2c21}
+.wish-card>p:not(.mini-label){position:relative;font:500 1.08rem/1.9 "Hind Siliguri",sans-serif;color:#493a2b;white-space:pre-line}
+.wish-card .card-sign{font-size:.92rem!important;color:#835b2e!important;margin-top:22px}
+.card-decoration{position:relative;color:#b1843d;letter-spacing:.7em;margin-top:20px}
+.return-message{max-width:520px;margin:30px auto 0;text-align:left}
+.return-message label{display:block;color:#e0d6c3;font:600 .88rem "Hind Siliguri",sans-serif;margin-bottom:10px}
+.return-message textarea{width:100%;resize:vertical;border:1px solid #344057;border-radius:8px;background:#090e19;color:var(--white);padding:13px;font: .9rem/1.6 "Hind Siliguri",sans-serif}
+.return-message .outline-button{width:100%;margin:10px 0 0}
+.share-row{grid-template-columns:1fr 1fr}
+.share-row .outline-button{grid-column:1/-1;justify-self:stretch}
+@media(max-width:600px){.share-row{grid-template-columns:1fr}.share-row .outline-button{grid-column:auto}.surprise-area{padding:26px 12px}.wish-card{padding:27px 18px}}
